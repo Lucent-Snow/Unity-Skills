@@ -150,8 +150,8 @@ Dispatch runtime pointer events to a live UI target and keep session state by `p
 
 **Targeting**:
 - You can provide a target on `pointer_down`
-- `pointer_move` / `pointer_up` can reuse the same `pointerId` without re-specifying the target
-- If a new target is provided later, that target is used for the current call
+- `pointer_move` / `pointer_up` reuse the active pointer session created by `pointer_down`
+- The pointer target is fixed by the original `pointer_down` call
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
@@ -165,7 +165,7 @@ Dispatch runtime pointer events to a live UI target and keep session state by `p
 | `elementName` | string | No* | — | UI Toolkit element name |
 
 **Notes**:
-- `pointer_move` requires either an existing `pointerId` session or a fresh target selector
+- `pointer_move` and `pointer_up` require an existing `pointerId` session
 - `pointer_up` closes the current session for that `pointerId`
 - For UGUI, coordinates are passed through as pointer event positions; for UITK, omitted coordinates default to the element center
 

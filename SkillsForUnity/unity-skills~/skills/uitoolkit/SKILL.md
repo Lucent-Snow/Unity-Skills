@@ -1215,4 +1215,4 @@ Inspect the live VisualElement hierarchy of a UIDocument component in the scene.
 7. **Test in Game view**: USS changes are visible in Game view immediately — no domain reload needed
 8. **Localization**: Match UI text to the user's language. Chinese user → `text="开始"`, English user → `text="Start"`. Keep USS class names in English always
 9. **World Space (Unity 6+)**: Set `renderMode="WorldSpace"` in PanelSettings, then configure `worldCamera` on the UIDocument component in the scene
-10. **Runtime automation**: Use `interact_ui` / `ui_get_element_state` / `ui_wait_for_element` for live `UIDocument.rootVisualElement` queries. When multiple `UIDocument` objects exist, always pass `documentName`, `documentInstanceId`, or `documentPath`.
+10. **Runtime automation**: Use `interact_ui` / `ui_get_element_state` / `ui_wait_for_element` for live `UIDocument.rootVisualElement` queries. When multiple `UIDocument` objects exist, always pass `documentName`, `documentInstanceId`, or `documentPath`. For pointer automation, create the session with `pointer_down` first, then continue it with `pointer_move` / `pointer_up`.

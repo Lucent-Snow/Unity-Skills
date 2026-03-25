@@ -62,6 +62,21 @@ namespace UnitySkills.Tests.Core
         }
 
         [Test]
+        public void PointerUp_WithoutSession_ReturnsError()
+        {
+            CreateCanvas();
+            CreateButton("LoosePointerTarget");
+
+            GameObjectFinder.InvalidateCache();
+
+            var result = InputAutomationSkills.PointerUp(pointerId: 99, name: "LoosePointerTarget");
+            var error = result.GetType().GetProperty("error");
+
+            Assert.IsNotNull(error);
+            StringAssert.Contains("Pointer session not found", error.GetValue(result)?.ToString());
+        }
+
+        [Test]
         public void TapKey_OnInputField_AppendsAndDeletesText()
         {
             CreateCanvas();

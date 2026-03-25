@@ -467,6 +467,12 @@ namespace UnitySkills
                 return false;
             }
 
+            if (session == null)
+            {
+                error = new { error = $"Pointer session not found: {pointerId}. Call pointer_down first." };
+                return false;
+            }
+
             resolved = ResolveTarget(query);
             error = resolved.Error;
             return error == null;
