@@ -9,7 +9,7 @@ Use this skill when the user wants to automate the Unity Editor through the loca
 
 Current package snapshot:
 
-- `516` REST skills
+- `523` REST skills
 - `14` advisory design modules
 - Unity maintenance baseline: `2022.3+`
 - Default request timeout: `15 minutes`
@@ -18,11 +18,11 @@ Current package snapshot:
 
 > **Default: SEMI-AUTO** — Only script, perception, scene management, editor context,
 > asset basics, workflow, debug/console, and advisory modules are active.
-> All other skills (gameobject_create, component_add, material_*, light_*, `interact_ui`, etc.) are OFF.
+> All other skills (gameobject_create, component_add, material_*, light_*, `interact_ui`, `tap_key`, `pointer_down`, etc.) are OFF.
 
 ### Switch to Full-Auto
 
-Activate ALL 516 skills when user explicitly says:
+Activate ALL 523 skills when user explicitly says:
 - "全自动模式" / "full auto" / "full-auto mode"
 - "自动开发" / "自动化构建" / "auto build"
 - "帮我搭建场景" / "build the scene for me"
@@ -74,6 +74,8 @@ with unity_skills.workflow_context("build_scene", "Create player and camera"):
 5. The `test_*` skills wrap Unity Test Runner async jobs inside the current editor instance. They return a `jobId` that should be polled with `test_get_result(jobId)`.
 
 6. The runtime UI wait skill `ui_wait_for_element` is also async-by-design. It returns a `jobId` while running; poll the same skill again with that `jobId` instead of blocking Unity's main thread.
+
+7. Shared runtime input skills (`key_down`, `key_up`, `tap_key`, `pointer_down`, `pointer_move`, `pointer_up`, `drag`) are for live UI automation. They are not a promise of generic gameplay input emulation across every input stack.
 
 ## Python Helper
 

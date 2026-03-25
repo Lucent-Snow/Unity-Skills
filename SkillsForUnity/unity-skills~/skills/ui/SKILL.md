@@ -32,6 +32,13 @@ description: "Unity UI creation. Use when users want to create Canvas, Button, T
 
 **Query/Utility Skills**:
 - `interact_ui` - Interact with live runtime UI in UGUI or UI Toolkit
+- `key_down` - Dispatch key-down for live runtime UI targets
+- `key_up` - Dispatch key-up for live runtime UI targets
+- `tap_key` - Tap a key with UITK events or UGUI semantic fallback
+- `pointer_down` - Start a pointer session on a live runtime UI target
+- `pointer_move` - Continue a pointer session
+- `pointer_up` - Finish a pointer session
+- `drag` - Convenience pointer down/move/up sequence
 - `ui_get_element_state` - Read live runtime UI state
 - `ui_wait_for_element` - Async wait for runtime UI conditions
 - `ui_set_text` - Update text content
@@ -112,6 +119,69 @@ Wait asynchronously for a runtime UI condition without blocking Unity's main thr
 | `valueEquals` | string | No | null | Expected value for `value_equals` |
 | `timeoutSeconds` | float | No | `5` | Max wait time |
 | `pollIntervalMs` | int | No | `200` | Poll cadence |
+
+### key_down / key_up
+Dispatch keyboard events to a live runtime UI element.
+
+**Current support**:
+- UI Toolkit: real `KeyDownEvent` / `KeyUpEvent`
+- UGUI: returns a clear limitation error
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `system` | string | No | `"auto"` | `auto` / `ugui` / `uitk` |
+| `key` | string | Yes | — | `A`, `Return`, `Space`, `Backspace`, etc. |
+| `modifiers` | string | No | null | `shift`, `ctrl`, `alt`, `command` (comma/pipe/space separated) |
+| `text` | string | No | null | Optional explicit character payload |
+| `name` / `instanceId` / `path` | mixed | No* | — | UGUI target |
+| `documentName` / `documentInstanceId` / `documentPath` | mixed | No | — | UI Toolkit document selector |
+| `elementName` | string | No* | — | UI Toolkit element name |
+
+### tap_key
+Tap a key on a live runtime UI element.
+
+**Behavior**:
+- UI Toolkit: dispatches paired key down + key up events
+- UGUI Button: `Return` / `KeypadEnter` / `Space` triggers submit
+- UGUI InputField / TMP_InputField: applies semantic text edit fallback
+
+### pointer_down / pointer_move / pointer_up
+Dispatch runtime pointer events to a live UI target and keep session state by `pointerId`.
+
+**Targeting**:
+- You can provide a target on `pointer_down`
+- `pointer_move` / `pointer_up` can reuse the same `pointerId` without re-specifying the target
+- If a new target is provided later, that target is used for the current call
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `system` | string | No | `"auto"` | `auto` / `ugui` / `uitk` |
+| `pointerId` | int | No | `0` | Pointer session identifier |
+| `button` | string | No | `"left"` | `left` / `right` / `middle` (`pointer_down` only) |
+| `x` | float | No | null | Pointer X coordinate |
+| `y` | float | No | null | Pointer Y coordinate |
+| `name` / `instanceId` / `path` | mixed | No* | — | UGUI target |
+| `documentName` / `documentInstanceId` / `documentPath` | mixed | No | — | UI Toolkit document selector |
+| `elementName` | string | No* | — | UI Toolkit element name |
+
+**Notes**:
+- `pointer_move` requires either an existing `pointerId` session or a fresh target selector
+- `pointer_up` closes the current session for that `pointerId`
+- For UGUI, coordinates are passed through as pointer event positions; for UITK, omitted coordinates default to the element center
+
+### drag
+Perform a complete pointer down/move/up sequence.
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `system` | string | No | `"auto"` | `auto` / `ugui` / `uitk` |
+| `pointerId` | int | No | `0` | Pointer session identifier |
+| `button` | string | No | `"left"` | Pointer button |
+| `startX` / `startY` | float | No | `0` | Pointer-down position |
+| `endX` / `endY` | float | No | `0` | Pointer-up position |
+| `name` / `instanceId` / `path` | mixed | No* | — | UGUI target |
+| `documentName` / `documentInstanceId` / `documentPath` | mixed | No | — | UI Toolkit document selector |
+| `elementName` | string | No* | — | UI Toolkit element name |
 
 ---
 

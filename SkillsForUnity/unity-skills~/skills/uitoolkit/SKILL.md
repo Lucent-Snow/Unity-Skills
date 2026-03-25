@@ -25,7 +25,7 @@ Work with Unity's web-style UI system: **UXML** (structure, like HTML) + **USS**
 - For UGUI (Canvas/Button/Text/Image) → use `ui` module
 - For UI Toolkit templates → `uitoolkit_generate_template` with template type parameter
 - For attaching UI Toolkit to a GameObject → `uitoolkit_add_uidocument`
-- For live runtime automation across UGUI + UI Toolkit → use shared runtime skills: `interact_ui`, `ui_get_element_state`, `ui_wait_for_element`
+- For live runtime automation across UGUI + UI Toolkit → use shared runtime skills: `interact_ui`, `ui_get_element_state`, `ui_wait_for_element`, `key_down`, `key_up`, `tap_key`, `pointer_down`, `pointer_move`, `pointer_up`, `drag`
 
 ## Skills Overview
 
@@ -59,6 +59,13 @@ Work with Unity's web-style UI system: **UXML** (structure, like HTML) + **USS**
 | `interact_ui` | Runtime | Shared runtime interaction skill for live UITK elements |
 | `ui_get_element_state` | Runtime | Shared runtime state inspection skill |
 | `ui_wait_for_element` | Runtime | Shared async wait skill for live UITK state |
+| `key_down` | Runtime | Shared key-down dispatch for live UITK elements |
+| `key_up` | Runtime | Shared key-up dispatch for live UITK elements |
+| `tap_key` | Runtime | Shared key tap skill for live UITK elements |
+| `pointer_down` | Runtime | Shared pointer down skill for live UITK elements |
+| `pointer_move` | Runtime | Shared pointer move skill for live UITK elements |
+| `pointer_up` | Runtime | Shared pointer up skill for live UITK elements |
+| `drag` | Runtime | Shared drag gesture skill for live UITK elements |
 
 ---
 

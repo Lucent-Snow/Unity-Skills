@@ -97,7 +97,7 @@ unity_skills.call_skill("gameobject_create_batch",
 
 ## Coverage Summary
 
-- Unity REST skills: 516
+- Unity REST skills: 523
 - Advisory design modules: 14
 - Core runtime modules: 38
 - Total documented module folders: 52
@@ -106,5 +106,5 @@ unity_skills.call_skill("gameobject_create_batch",
 
 Almost all skills follow `<module>_<action>` or `<module>_<action>_batch` pattern.
 Valid module prefixes: `gameobject`, `component`, `material`, `light`, `prefab`, `asset`, `ui`, `uitoolkit`, `script`, `scene`, `editor`, `animator`, `shader`, `console`, `validation`, `importer`, `cinemachine`, `probuilder`, `xr`, `terrain`, `physics`, `navmesh`, `timeline`, `workflow`, `cleaner`, `smart`, `perception`, `camera`, `event`, `package`, `project`, `profiler`, `optimize`, `sample`, `debug`, `test`, `bookmark`, `history`, `scriptableobject`.
-Special cases: `scene_summarize`, `hierarchy_describe`, `script_analyze`, `script_dependency_graph` belong to `perception` despite their prefix; `interact_ui` is an intentional shared runtime automation skill for both UGUI and UI Toolkit.
+Special cases: `scene_summarize`, `hierarchy_describe`, `script_analyze`, `script_dependency_graph` belong to `perception` despite their prefix; `interact_ui`, `key_down`, `key_up`, `tap_key`, `pointer_down`, `pointer_move`, `pointer_up`, and `drag` are intentional shared runtime automation skills.
 Do not invent additional prefix exceptions.
