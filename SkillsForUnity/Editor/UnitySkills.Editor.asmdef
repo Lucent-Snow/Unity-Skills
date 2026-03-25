@@ -3,6 +3,7 @@
     "rootNamespace": "UnitySkills",
     "references": [
         "Newtonsoft.Json",
+        "UnityEngine.UI",
         "Unity.Timeline",
         "Cinemachine",
         "Unity.Cinemachine",

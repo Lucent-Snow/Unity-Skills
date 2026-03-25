@@ -9,7 +9,7 @@ Use this skill when the user wants to automate the Unity Editor through the loca
 
 Current package snapshot:
 
-- `513` REST skills
+- `516` REST skills
 - `14` advisory design modules
 - Unity maintenance baseline: `2022.3+`
 - Default request timeout: `15 minutes`
@@ -18,11 +18,11 @@ Current package snapshot:
 
 > **Default: SEMI-AUTO** — Only script, perception, scene management, editor context,
 > asset basics, workflow, debug/console, and advisory modules are active.
-> All other skills (gameobject_create, component_add, material_*, light_*, etc.) are OFF.
+> All other skills (gameobject_create, component_add, material_*, light_*, `interact_ui`, etc.) are OFF.
 
 ### Switch to Full-Auto
 
-Activate ALL 513 skills when user explicitly says:
+Activate ALL 516 skills when user explicitly says:
 - "全自动模式" / "full auto" / "full-auto mode"
 - "自动开发" / "自动化构建" / "auto build"
 - "帮我搭建场景" / "build the scene for me"
@@ -72,6 +72,8 @@ with unity_skills.workflow_context("build_scene", "Create player and camera"):
 4. Script creation, script edits, define changes, package changes, some asset reimports, and test-template creation may trigger compilation or Domain Reload. During those windows the server can be temporarily unavailable. Wait and retry instead of assuming a fatal failure.
 
 5. The `test_*` skills wrap Unity Test Runner async jobs inside the current editor instance. They return a `jobId` that should be polled with `test_get_result(jobId)`.
+
+6. The runtime UI wait skill `ui_wait_for_element` is also async-by-design. It returns a `jobId` while running; poll the same skill again with that `jobId` instead of blocking Unity's main thread.
 
 ## Python Helper
 

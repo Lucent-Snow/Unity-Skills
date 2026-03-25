@@ -12,7 +12,7 @@
 | **版本** | 1.6.5 |
 | **技术栈** | C# (Unity Editor) + Python (Client) |
 | **Unity 版本** | 2022.3+（官方维护基线，已验证 Unity 6 / 6000.2.x） |
-| **REST Skills** | 513 |
+| **REST Skills** | 516 |
 | **Advisory 模块** | 14 |
 | **默认超时** | 15 分钟 |
 | **协议** | MIT |
@@ -39,7 +39,7 @@
 │             SkillsForUnity (Unity Editor Plugin)             │
 │  ┌─────────────────┐  ┌─────────────┐  ┌─────────────────┐  │
 │  │ SkillsHttpServer│→ │ SkillRouter │→ │[UnitySkill] 方法│  │
-│  │ (Multi-Instance)│  │(Auto-Undo)  │  │  (513 Skills)   │  │
+│  │ (Multi-Instance)│  │(Auto-Undo)  │  │  (516 Skills)   │  │
 │  └─────────────────┘  └─────────────┘  └─────────────────┘  │
 │           ↓                  ↓                              │
 │  ┌─────────────────┐  ┌─────────────────────────────────┐   │
@@ -54,7 +54,7 @@
 | 模式 | 默认 | 可用 Skills | 使用场景 |
 |------|:----:|:-----------:|----------|
 | 半自动 (Semi-Auto) | ✅ | ~80 | AI 写 C# 代码，少量 Skills 辅助（script/perception/scene/editor/asset/workflow/debug/console + 14 advisory） |
-| 全自动 (Full-Auto) | - | 全部 513 | AI 直接操作 Unity 编辑器（创建 GameObject、配置材质、灯光、UI 等） |
+| 全自动 (Full-Auto) | - | 全部 516 | AI 直接操作 Unity 编辑器（创建 GameObject、配置材质、灯光、UI 等） |
 
 > 切换方式：用户说"全自动模式"/"full auto" 切换到全自动；说"半自动模式"/"semi-auto"/"代码优先" 切回半自动。每次会话默认半自动。
 > 详见 `SkillsForUnity/unity-skills~/SKILL.md` 的 Operating Mode 段落。
@@ -138,6 +138,7 @@ Unity-Skills/
 │           ├── CinemachineSkills.cs    # Cinemachine 3.x (23 skills)
 │           ├── WorkflowSkills.cs       # Workflow 撤销/回滚 (22 skills, 含 bookmark/history)
 │           ├── UISkills.cs             # UI 元素创建 (26 skills)
+│           ├── RuntimeUISkills.cs      # 运行时 UI 自动化 (3 skills, UGUI + UITK shared)
 │           ├── UIToolkitSkills.cs      # UI Toolkit UXML/USS/UIDocument (25 skills)
 │           ├── AssetSkills.cs          # Asset 管理 (11 skills)
 │           ├── EditorSkills.cs         # Editor 控制 (12 skills)
@@ -172,7 +173,7 @@ Unity-Skills/
 │           ├── XRSkills.cs            # XR Interaction Toolkit (22 skills, 需 com.unity.xr.interaction.toolkit)
 │           ├── XRReflectionHelper.cs  # XR 反射辅助 (跨版本兼容 2.x/3.x)
 │           ├── SampleSkills.cs         # 基础示例 (8 skills)
-│           └── ... (40 个 *Skills.cs 文件, 共 513 Skills)
+│           └── ... (41 个 *Skills.cs 文件, 共 516 Skills)
 │
 ├── docs/
 │   └── SETUP_GUIDE.md              # 完整安装使用指南
@@ -295,7 +296,7 @@ v1.5.0 对全部 38 个 C# 文件 + Python 客户端进行了完整审计，修�
 
 ---
 
-## 📊 Skills 模块汇总 (513)
+## 📊 Skills 模块汇总 (516)
 
 | 模块 | Skills 数量 | 核心功能 |
 |------|:-----------:|----------|
@@ -304,7 +305,7 @@ v1.5.0 对全部 38 个 C# 文件 + Python 客户端进行了完整审计，修�
 | **Material** | 21 | 材质属性批量修改/HDR/PBR/Emission/关键字/渲染队列 |
 | **GameObject** | 18 | 创建/查找/变换同步/批量操作/层级管理/重命名/复制 |
 | **Scene** | 10 | 多场景加载/卸载/激活/截图/上下文/依赖分析/报告导出 |
-| **UI System** | 26 | Canvas/Button/Text/Slider/Toggle/Dropdown/ScrollView/RawImage/CanvasGroup/Mask/Outline/Selectable配置/锚点/布局/对齐/分布 |
+| **UI System** | 29 | Canvas/Button/Text/Slider/Toggle/Dropdown/ScrollView/RawImage/CanvasGroup/Mask/Outline/Selectable配置/锚点/布局/对齐/分布 + 运行时 UI 交互/状态读取/异步等待 |
 | **UI Toolkit** | 25 | UXML/USS文件管理/UXML元素增删改/USS规则操作/UIDocument/PanelSettings/模板生成(10种)/EditorWindow脚手架/运行时UI脚手架/层级检查 |
 | **Asset** | 11 | 资产导入/删除/移动/复制/搜索/文件夹/批量操作/刷新 |
 | **Editor** | 12 | 播放模式/选择/撤销重做/上下文获取/菜单执行 |

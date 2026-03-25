@@ -31,6 +31,9 @@ description: "Unity UI creation. Use when users want to create Canvas, Button, T
 | `ui_create_*` | `ui_create_batch` | Creating 2+ UI elements |
 
 **Query/Utility Skills**:
+- `interact_ui` - Interact with live runtime UI in UGUI or UI Toolkit
+- `ui_get_element_state` - Read live runtime UI state
+- `ui_wait_for_element` - Async wait for runtime UI conditions
 - `ui_set_text` - Update text content
 - `ui_find_all` - Find UI elements
 - `ui_set_rect` - Set RectTransform size/position
@@ -44,6 +47,71 @@ description: "Unity UI creation. Use when users want to create Canvas, Button, T
 - `ui_add_mask` - Add Mask or RectMask2D
 - `ui_add_outline` - Add Shadow/Outline effect
 - `ui_configure_selectable` - Configure Selectable colors/transition/navigation
+
+---
+
+## Runtime Automation Skills
+
+> `interact_ui` is an intentional special-case skill name. It does **not** follow the normal `ui_*` prefix rule because it is shared by both UGUI and UI Toolkit runtime automation.
+
+### interact_ui
+Interact with a live runtime UI element.
+
+**Targeting**:
+- UGUI: use `name`, `instanceId`, or `path`
+- UI Toolkit: use `elementName`, plus `documentName` / `documentInstanceId` / `documentPath` when multiple `UIDocument` objects exist
+- `system`: `auto` (default), `ugui`, `uitk`
+
+**Actions**:
+- `click`
+- `set_text`
+- `set_value`
+- `set_index`
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `system` | string | No | `"auto"` | `auto` / `ugui` / `uitk` |
+| `action` | string | Yes | — | Runtime action |
+| `name` / `instanceId` / `path` | mixed | No* | — | UGUI target |
+| `documentName` / `documentInstanceId` / `documentPath` | mixed | No | — | UI Toolkit document selector |
+| `elementName` | string | No* | — | UI Toolkit element name |
+| `text` | string | No | — | Text for `set_text` |
+| `value` | string | No | — | Value for `set_value` |
+| `index` | int | No | — | Index for `set_index` |
+
+### ui_get_element_state
+Read live state from a runtime UI element.
+
+**Returns**: `exists`, `visible`, `enabled`, `interactable`, `text`, `value`, plus target metadata.
+
+**Not-found behavior**:
+- Simple miss returns `success=true, exists=false`
+- Ambiguous UI Toolkit targeting still returns an error
+
+### ui_wait_for_element
+Wait asynchronously for a runtime UI condition without blocking Unity's main thread.
+
+**Important**:
+- First call may return `status="running"` with a `jobId`
+- Poll the same skill again with that `jobId`
+- Immediate matches return `status="completed"` directly
+
+**Conditions**:
+- `exists`
+- `visible`
+- `enabled`
+- `interactable`
+- `text_equals`
+- `value_equals`
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `jobId` | string | No | null | Poll an existing wait job |
+| `condition` | string | No | `"exists"` | Wait condition |
+| `textEquals` | string | No | null | Expected text for `text_equals` |
+| `valueEquals` | string | No | null | Expected value for `value_equals` |
+| `timeoutSeconds` | float | No | `5` | Max wait time |
+| `pollIntervalMs` | int | No | `200` | Poll cadence |
 
 ---
 

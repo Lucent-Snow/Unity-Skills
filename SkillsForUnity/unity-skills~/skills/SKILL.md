@@ -22,8 +22,8 @@ This folder contains detailed documentation for each skill module. For quick ref
 | [light](./light/SKILL.md) | FA | Lighting setup and configuration | Yes (2 batch skills) |
 | [prefab](./prefab/SKILL.md) | FA | Prefab creation and instantiation | Yes (1 batch skill) |
 | [asset](./asset/SKILL.md) | SA | Asset import, organize, search | Yes (3 batch skills) |
-| [ui](./ui/SKILL.md) | FA | Canvas and UI element creation | Yes (1 batch skill) |
-| [uitoolkit](./uitoolkit/SKILL.md) | FA | UI Toolkit UXML/USS/UIDocument | No |
+| [ui](./ui/SKILL.md) | FA | Canvas creation plus shared runtime UI automation | Yes (1 batch skill) |
+| [uitoolkit](./uitoolkit/SKILL.md) | FA | UI Toolkit UXML/USS/UIDocument plus shared runtime automation | No |
 | [script](./script/SKILL.md) | SA | C# script creation and search | Yes (1 batch skill) |
 | [scene](./scene/SKILL.md) | SA | Scene loading, saving, hierarchy | No |
 | [editor](./editor/SKILL.md) | SA | Play mode, selection, undo/redo | No |
@@ -97,14 +97,14 @@ unity_skills.call_skill("gameobject_create_batch",
 
 ## Coverage Summary
 
-- Unity REST skills: 513
+- Unity REST skills: 516
 - Advisory design modules: 14
 - Core runtime modules: 38
 - Total documented module folders: 52
 
 ## Skill Naming Convention
 
-All skills follow `<module>_<action>` or `<module>_<action>_batch` pattern.
+Almost all skills follow `<module>_<action>` or `<module>_<action>_batch` pattern.
 Valid module prefixes: `gameobject`, `component`, `material`, `light`, `prefab`, `asset`, `ui`, `uitoolkit`, `script`, `scene`, `editor`, `animator`, `shader`, `console`, `validation`, `importer`, `cinemachine`, `probuilder`, `xr`, `terrain`, `physics`, `navmesh`, `timeline`, `workflow`, `cleaner`, `smart`, `perception`, `camera`, `event`, `package`, `project`, `profiler`, `optimize`, `sample`, `debug`, `test`, `bookmark`, `history`, `scriptableobject`.
-Special: `scene_summarize`, `hierarchy_describe`, `script_analyze`, `script_dependency_graph` belong to `perception` module despite their prefix.
-If a skill name doesn't start with a valid prefix listed above, **it does not exist** — do not hallucinate it.
+Special cases: `scene_summarize`, `hierarchy_describe`, `script_analyze`, `script_dependency_graph` belong to `perception` despite their prefix; `interact_ui` is an intentional shared runtime automation skill for both UGUI and UI Toolkit.
+Do not invent additional prefix exceptions.
